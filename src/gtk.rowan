@@ -1,0 +1,105 @@
+module gtk;
+
+class GObject {
+    pointer: native;
+
+    native fn signal-connect(self, signal: String, callback: fn(GObject));
+
+    native fn set-pointer(self, pointer: u64);
+
+    static native fn print(text: String);
+}
+
+class GioApplication {
+    native fn run(self, args: [String]) -> i32;
+}
+
+class GtkAppBuilder {
+    flags: i32;
+    app-name: String;
+
+    fn build(self) -> GtkApp {
+        let app: GtkApp = App::create(self.app-name, self.flags);
+        return app;
+    }
+    fn set-app-name(self, name: String) -> GtkAppBuilder {
+        self.app-name = name;
+        return self;
+    }
+    native fn set-default-flags(self) -> GtkAppBuilder;
+    native fn unset-all-flags(self) -> GtkAppBuilder;
+    native fn set-is-service(self) -> GtkAppBuilder;
+    native fn set-is-launcher(self) -> GtkAppBuilder;
+    native fn set-handles-open(self) -> GtkAppBuilder;
+    native fn set-handles-command-line(self) -> GtkAppBuilder;
+    native fn set-send-environment(self) -> GtkAppBuilder;
+    native fn set-non-unique(self) -> GtkAppBuilder;
+    native fn set-can-override-app-id(self) -> GtkAppBuilder;
+    native fn set-allow-replacement(self) -> GtkAppBuilder;
+    native fn set-replace(self) -> GtkAppBuilder;
+}
+
+class GtkApp extends GioApplication {
+
+    native fn create-internal(self, name: String, flags: i32);
+
+    fn create(name: String, flags: i32) -> GtkApp {
+        let app: GtkApp = new GtkApp();
+        app.create-internal(name, flags);
+        return app;
+    }
+
+    fn create-from-pointer(pointer: u64) -> GtkApp {
+        let app: GtkApp = new GtkApp();
+        app.set-pointer(pointer);
+        return app;
+    }
+
+}
+
+class GtkWidget extends GObject {
+    fn create-from-pointer(pointer: u64) -> GtkWidget {
+        let app: GtkWidget = new GtkWidget();
+        app.set-pointer(pointer);
+        return app;
+    }
+
+}
+
+class GtkWindow extends GtkWidget {
+    native fn create-internal(self, app: GtkApp);
+
+    fn create(app: GtkApp) -> GtkWindow {
+        let window: GtkWindow = new GtkWindow();
+        window.create-internal(app);
+        return window;
+    }
+
+    fn create-from-pointer(pointer: u64) -> GtkWindow {
+        let app: GtkWindow = new GtkWindow();
+        app.set-pointer(pointer);
+        return app;
+    }
+
+    native fn set-title(self, title: String);
+    native fn set-default-size(self, width: i32, height i32);
+    native fn set-child(self, widget: GtkWidget);
+    native fn present(self);
+}
+
+class GtkButton extends GtkWidget {
+    native fn create-with-label-internal(self, label: String);
+
+    fn create-with-label(label: String) -> GtkButton {
+        let button: GtkButton = new GtkButton();
+        button.create-with-label-internal(label);
+        return button;
+    }
+
+    fn create-from-pointer(pointer: u64) -> GtkButton {
+        let app: GtkButton = new GtkButton();
+        app.set-pointer(pointer);
+        return app;
+    }
+
+}
